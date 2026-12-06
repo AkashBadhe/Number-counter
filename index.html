@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Count with me!</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <button id="settings-btn" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
@@ -38,11 +38,23 @@
         </button>
       </li>
       <li class="setting-row">
+        <span class="setting-label">Play (slideshow)</span>
+        <button id="play-switch" type="button" role="switch" aria-checked="false" aria-label="Play slideshow">
+          <span class="knob"></span>
+        </button>
+      </li>
+      <li class="setting-row">
         <span class="setting-label">Counter</span>
-        <button id="reset-btn" type="button" class="action-btn">Reset counter</button>
+        <span class="counter-controls">
+          <input id="reset-value" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" aria-label="Go to number (0 resets to the start)">
+          <button id="reset-btn" type="button" class="action-btn">Go</button>
+        </span>
+      </li>
+      <li class="setting-hint">
+        0 resets to the start. Enter 1 to 100 to jump to that number.
       </li>
     </ul>
   </aside>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

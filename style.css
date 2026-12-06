@@ -178,6 +178,7 @@ html, body {
   cursor: pointer;
 }
 #theme-switch,
+#play-switch,
 #voice-switch {
   position: relative;
   width: 4rem;
@@ -190,6 +191,7 @@ html, body {
   transition: background .2s;
 }
 #theme-switch .knob,
+#play-switch .knob,
 #voice-switch .knob {
   position: absolute;
   top: .2rem;
@@ -202,9 +204,32 @@ html, body {
   transition: transform .2s;
 }
 #theme-switch[aria-checked="true"],
+#play-switch[aria-checked="true"],
 #voice-switch[aria-checked="true"] { background: var(--btn-bg); }
 #theme-switch[aria-checked="true"] .knob,
+#play-switch[aria-checked="true"] .knob,
 #voice-switch[aria-checked="true"] .knob { transform: translateX(1.8rem); }
 
 body.drawer-open #reel { overflow: hidden; }
+
+.counter-controls { display: flex; align-items: center; gap: .5rem; }
+#reset-value {
+  width: 4.5rem;
+  min-height: 3rem;
+  padding: 0 .5rem;
+  border: 2px solid var(--line);
+  border-radius: .75rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+#reset-value:focus-visible { outline: 4px solid var(--c3); outline-offset: 2px; }
+.setting-hint {
+  padding: .5rem 0 1rem;
+  font-size: .9rem;
+  opacity: .75;
+  border-bottom: 1px solid var(--line);
+}
 

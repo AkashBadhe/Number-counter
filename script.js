@@ -145,10 +145,22 @@
     });
   }
 
-  resetBtn.addEventListener('click', function () {
+  // Counter: 0 (default) resets to the start (number 1); 1..MAX jumps to that number.
+  var resetInput = document.getElementById('reset-value');
+  function jumpToInput() {
+    var v = parseInt(resetInput.value, 10);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > MAX) v = MAX;
+    resetInput.value = v;
+    var target = v === 0 ? 1 : v;
     closeDrawer(false);
-    reel.scrollTo({ top: 0, behavior: 'smooth' });
-    if (synth && voiceOn) { clearTimeout(speakTimer); lastSpoken = 1; speak(1); }
+    // Instant jump: smooth-scrolling across many slides is slow and fights scroll-snap.
+    reel.scrollTo({ top: (target - 1) * reel.clientHeight, behavior: 'auto' });
+    if (synth && voiceOn) { clearTimeout(speakTimer); lastSpoken = target; speak(target); }
+  }
+  resetBtn.addEventListener('click', jumpToInput);
+  resetInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); resetBtn.click(); }
   });
 
   function go(delta) {
@@ -157,6 +169,36 @@
     idx = Math.max(0, Math.min(MAX - 1, idx));
     reel.scrollTo({ top: idx * h, behavior: 'smooth' });
   }
+
+  // ---- Play mode (slideshow) ----
+  // Moves to the next number every PLAY_DELAY ms. Voice (if on) speaks each number via the
+  // normal scroll handler. Stops at the last number. Not saved: always off on page load.
+  var PLAY_DELAY = 3000;
+  var playSwitch = document.getElementById('play-switch');
+  var playTimer = null;
+  function isPlaying() { return playSwitch.getAttribute('aria-checked') === 'true'; }
+  function schedulePlay() {
+    clearTimeout(playTimer);
+    playTimer = setTimeout(function () {
+      if (!isPlaying()) return;
+      if (currentNumber() >= MAX) { setPlaying(false); return; }
+      go(1);
+      schedulePlay();
+    }, PLAY_DELAY);
+  }
+  function setPlaying(on) {
+    playSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+    clearTimeout(playTimer);
+    if (on) schedulePlay();
+  }
+  playSwitch.addEventListener('click', function () {
+    var on = !isPlaying();
+    if (on && currentNumber() >= MAX) { reel.scrollTo({ top: 0 }); lastSpoken = 0; }
+    setPlaying(on);
+    if (on) closeDrawer(false);
+  });
+  // Restart the timer after a reset so 1 stays on screen for the full delay.
+  resetBtn.addEventListener('click', function () { if (isPlaying()) schedulePlay(); });
 
   // Tap (or click) on a number to move to the next one.
   reel.addEventListener('click', function () {
@@ -167,7 +209,7 @@
     if (e.key === 'Escape' && isOpen()) { closeDrawer(true); return; }
     if (isOpen()) {
       if (e.key === 'Tab') {
-        var f = drawer.querySelectorAll('button');
+        var f = drawer.querySelectorAll('button, input');
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
