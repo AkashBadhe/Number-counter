@@ -58,9 +58,18 @@
     if (restoreFocus) settingsBtn.focus(); else reel.focus();
   }
 
-  settingsBtn.addEventListener('click', function () {
+  // Handle the gear on pointerup/touchend as well as click: some mobile browsers drop the
+  // synthetic click on a fixed button over a scroll-snap container. Dedupe so one tap toggles once.
+  var lastToggle = 0;
+  function toggleDrawer(e) {
+    var now = Date.now();
+    if (now - lastToggle < 500) return;
+    lastToggle = now;
+    if (e && e.type !== 'click' && e.cancelable) e.preventDefault();
     if (isOpen()) closeDrawer(true); else openDrawer();
-  });
+  }
+  settingsBtn.addEventListener('touchend', toggleDrawer);
+  settingsBtn.addEventListener('click', toggleDrawer);
   closeBtn.addEventListener('click', function () { closeDrawer(true); });
   backdrop.addEventListener('click', function () { closeDrawer(true); });
 
@@ -148,6 +157,11 @@
     idx = Math.max(0, Math.min(MAX - 1, idx));
     reel.scrollTo({ top: idx * h, behavior: 'smooth' });
   }
+
+  // Tap (or click) on a number to move to the next one.
+  reel.addEventListener('click', function () {
+    if (!isOpen()) go(1);
+  });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen()) { closeDrawer(true); return; }
