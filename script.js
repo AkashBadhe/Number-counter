@@ -64,9 +64,82 @@
   closeBtn.addEventListener('click', function () { closeDrawer(true); });
   backdrop.addEventListener('click', function () { closeDrawer(true); });
 
+  // ---- Voice ----
+  var synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+  var voiceSwitch = document.getElementById('voice-switch');
+  var voiceRow = document.getElementById('voice-row');
+  var voiceOn = true;
+  var interacted = false;
+  var lastSpoken = 0;
+  var speakTimer = null;
+
+  try { if (localStorage.getItem('voice') === 'off') voiceOn = false; } catch (e) {}
+
+  function applyVoice() {
+    voiceSwitch.setAttribute('aria-checked', voiceOn ? 'true' : 'false');
+  }
+
+  function speak(n) {
+    if (!synth || !voiceOn || !interacted) return;
+    try {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(String(n));
+      u.lang = 'en-US';
+      u.rate = 0.8;
+      u.pitch = 1.3;
+      synth.speak(u);
+    } catch (e) {}
+  }
+
+  function stopSpeech() {
+    clearTimeout(speakTimer);
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+  }
+
+  function currentNumber() {
+    var h = reel.clientHeight || 1;
+    return Math.max(1, Math.min(MAX, Math.round(reel.scrollTop / h) + 1));
+  }
+
+  if (!synth) {
+    voiceRow.hidden = true;
+  } else {
+    applyVoice();
+    // Browsers only allow speech after a real tap/click/key press (swiping alone does not count).
+    var hint = document.getElementById('sound-hint');
+    function unlock() {
+      if (interacted) return;
+      interacted = true;
+      if (hint) hint.hidden = true;
+      if (voiceOn) { lastSpoken = currentNumber(); speak(lastSpoken); }
+    }
+    ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, unlock, { capture: true, passive: true });
+    });
+    if (hint && !voiceOn) hint.hidden = true;
+    reel.addEventListener('scroll', function () {
+      clearTimeout(speakTimer);
+      speakTimer = setTimeout(function () {
+        var n = currentNumber();
+        if (n === lastSpoken) return;
+        lastSpoken = n;
+        speak(n);
+      }, 150);
+    }, { passive: true });
+    voiceSwitch.addEventListener('click', function () {
+      voiceOn = !voiceOn;
+      applyVoice();
+      try { localStorage.setItem('voice', voiceOn ? 'on' : 'off'); } catch (e) {}
+      var h = document.getElementById('sound-hint');
+      if (voiceOn) { interacted = true; lastSpoken = currentNumber(); speak(lastSpoken); }
+      else { stopSpeech(); if (h) h.hidden = true; }
+    });
+  }
+
   resetBtn.addEventListener('click', function () {
     closeDrawer(false);
     reel.scrollTo({ top: 0, behavior: 'smooth' });
+    if (synth && voiceOn) { clearTimeout(speakTimer); lastSpoken = 1; speak(1); }
   });
 
   function go(delta) {

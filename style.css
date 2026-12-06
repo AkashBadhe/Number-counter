@@ -77,7 +77,31 @@ html, body {
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
 }
-#settings-btn svg { width: 2.4rem; height: 2.4rem; }
+#settings-btn, #drawer button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#sound-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: .6rem 1.1rem;
+  border-radius: 1.5rem;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 700 1rem system-ui, "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#sound-hint[hidden] { display: none; }
+#settings-btn svg { width: 2.4rem; height: 2.4rem; pointer-events: none; }
+#settings-btn {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+#drawer .knob { pointer-events: none; }
 #settings-btn:focus-visible, #drawer button:focus-visible {
   outline: 4px solid var(--c3);
   outline-offset: 4px;
@@ -153,7 +177,8 @@ html, body {
   color: var(--btn-fg);
   cursor: pointer;
 }
-#theme-switch {
+#theme-switch,
+#voice-switch {
   position: relative;
   width: 4rem;
   height: 2.2rem;
@@ -164,7 +189,8 @@ html, body {
   cursor: pointer;
   transition: background .2s;
 }
-#theme-switch .knob {
+#theme-switch .knob,
+#voice-switch .knob {
   position: absolute;
   top: .2rem;
   left: .2rem;
@@ -175,8 +201,10 @@ html, body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
   transition: transform .2s;
 }
-#theme-switch[aria-checked="true"] { background: var(--btn-bg); }
-#theme-switch[aria-checked="true"] .knob { transform: translateX(1.8rem); }
+#theme-switch[aria-checked="true"],
+#voice-switch[aria-checked="true"] { background: var(--btn-bg); }
+#theme-switch[aria-checked="true"] .knob,
+#voice-switch[aria-checked="true"] .knob { transform: translateX(1.8rem); }
 
 body.drawer-open #reel { overflow: hidden; }
 

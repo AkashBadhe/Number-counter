@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Count with me!</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,6 +16,8 @@
 
   <main id="reel" tabindex="0" aria-label="Numbers. Scroll up for the next number."></main>
 
+  <div id="sound-hint" aria-hidden="true">Tap anywhere to hear the numbers</div>
+
   <div id="backdrop" hidden></div>
   <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
     <div class="drawer-header">
@@ -26,6 +28,12 @@
       <li class="setting-row">
         <span class="setting-label">Dark mode</span>
         <button id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="knob"></span>
+        </button>
+      </li>
+      <li class="setting-row" id="voice-row">
+        <span class="setting-label">Voice</span>
+        <button id="voice-switch" type="button" role="switch" aria-checked="true" aria-label="Voice">
           <span class="knob"></span>
         </button>
       </li>
