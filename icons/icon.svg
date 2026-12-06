@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#fff8e1"/>
+  <g font-family="'Comic Sans MS','Chalkboard SE','Arial Rounded MT Bold',Arial,sans-serif" font-weight="900" font-size="210" text-anchor="middle">
+    <text x="146" y="330" fill="#e53935">1</text>
+    <text x="256" y="330" fill="#2e7d32">2</text>
+    <text x="366" y="330" fill="#1e88e5">3</text>
+  </g>
+</svg>

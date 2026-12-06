@@ -4,6 +4,16 @@ A simple app that teaches toddlers to count from 1 to 100. One big number is sho
 
 No build step. Open `index.html` in a browser.
 
+## Install as an app (PWA)
+
+The app can be installed and works offline (`manifest.webmanifest`, `sw.js`, `icons/`). Install needs https, so use the GitHub Pages URL:
+
+- **Android (Chrome):** menu (three dots) > **Install app** / **Add to Home screen**.
+- **iPhone/iPad (Safari):** Share button > **Add to Home Screen**.
+- **Desktop (Chrome/Edge):** install icon in the address bar.
+
+When you change files, bump the `?v=` numbers in `index.html` and `CACHE` plus the matching file names in `sw.js`. Installed copies pick up the new version on the next launch after it has downloaded.
+
 ## Deploy to GitHub Pages
 
 1. Push this repo to GitHub (branch `main`).
