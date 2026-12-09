@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Count with me!</title>
   <meta name="theme-color" content="#fff8e1">
-  <meta name="description" content="A simple counting app for toddlers: one big number at a time, read aloud.">
+  <meta name="description" content="Simple number games for toddlers: count, find and pop, with every number read aloud.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -13,19 +13,32 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Count">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
-<body>
-  <button id="settings-btn" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
-    <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<body data-route="home">
+  <button id="home-btn" class="corner-btn" type="button" aria-label="Home" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11 12 3.5 21 11"/>
+      <path d="M5.5 9.5V20.5h13V9.5"/>
+      <path d="M10 20.5v-5.5h4v5.5"/>
+    </svg>
+  </button>
+
+  <button id="settings-btn" class="corner-btn" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="3"/>
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
     </svg>
   </button>
 
-  <main id="reel" tabindex="0" aria-label="Numbers. Scroll up for the next number."></main>
+  <main id="home" aria-labelledby="home-title">
+    <h1 id="home-title">Let's play with numbers!</h1>
+    <div id="sections"></div>
+  </main>
 
-  <div id="sound-hint" aria-hidden="true">Tap to count and hear the numbers</div>
+  <main id="view" hidden></main>
+
+  <div id="sound-hint" aria-hidden="true">Tap to hear the numbers</div>
 
   <div id="backdrop" hidden></div>
   <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
@@ -36,34 +49,67 @@
     <ul class="settings-list">
       <li class="setting-row">
         <span class="setting-label">Dark mode</span>
-        <button id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <button id="theme-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
           <span class="knob"></span>
         </button>
       </li>
       <li class="setting-row" id="voice-row">
-        <span class="setting-label">Voice</span>
-        <button id="voice-switch" type="button" role="switch" aria-checked="true" aria-label="Voice">
+        <span class="setting-label">Voice and sounds</span>
+        <button id="voice-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Voice and sounds">
           <span class="knob"></span>
         </button>
       </li>
-      <li class="setting-row">
+      <!-- Rows with data-game only show inside that game. -->
+      <li class="setting-row" data-game="count" hidden>
         <span class="setting-label">Play (slideshow)</span>
-        <button id="play-switch" type="button" role="switch" aria-checked="false" aria-label="Play slideshow">
+        <button id="play-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Play slideshow">
           <span class="knob"></span>
         </button>
       </li>
-      <li class="setting-row">
+      <li class="setting-row" data-game="count" hidden>
         <span class="setting-label">Counter</span>
         <span class="counter-controls">
           <input id="reset-value" type="number" inputmode="numeric" min="0" max="100" step="1" value="0" aria-label="Go to number (0 resets to the start)">
           <button id="reset-btn" type="button" class="action-btn">Go</button>
         </span>
       </li>
-      <li class="setting-hint">
+      <li class="setting-hint" data-game="count" hidden>
         0 resets to the start. Enter 1 to 100 to jump to that number.
+      </li>
+      <li class="setting-row" data-game="find" hidden>
+        <label class="setting-label" for="find-max">Numbers up to</label>
+        <select id="find-max">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
       </li>
     </ul>
   </aside>
-  <script src="script.js?v=6"></script>
+
+  <script src="js/app.js?v=8"></script>
+  <script src="js/games/count.js?v=8"></script>
+  <script src="js/games/things.js?v=8"></script>
+  <script src="js/games/find.js?v=8"></script>
+  <script src="js/games/howmany.js?v=8"></script>
+  <script src="js/games/balloons.js?v=8"></script>
+  <script src="js/games/rocket.js?v=8"></script>
+  <script src="js/games/tens.js?v=8"></script>
+  <script src="js/games/chart.js?v=8"></script>
+  <script src="js/games/next.js?v=8"></script>
+  <script src="js/games/bigger.js?v=8"></script>
+  <script src="js/games/blocks.js?v=8"></script>
+  <script src="js/games/order.js?v=8"></script>
+  <script src="js/paint-kit.js?v=8"></script>
+  <script src="js/games/tapcolor.js?v=8"></script>
+  <script src="js/games/bynumber.js?v=8"></script>
+  <script src="js/games/countcolor.js?v=8"></script>
+  <script src="js/games/findcolor.js?v=8"></script>
+  <script src="js/games/mixcolors.js?v=8"></script>
+  <script src="js/games/fingerpaint.js?v=8"></script>
+  <script src="js/games/scratch.js?v=8"></script>
+  <script src="js/games/trace.js?v=8"></script>
 </body>
 </html>

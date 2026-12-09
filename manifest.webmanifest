@@ -1,13 +1,16 @@
 {
+  "id": "./",
   "name": "Count with me!",
   "short_name": "Count",
-  "description": "A simple counting app for toddlers: one big number at a time, read aloud.",
+  "description": "Simple number games for toddlers: count, find and pop, with every number read aloud.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fff8e1",
   "theme_color": "#fff8e1",
+  "categories": ["education", "kids"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
