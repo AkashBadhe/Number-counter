@@ -21,6 +21,8 @@ The home screen has one big tile per game, in two sections.
 - **Which is bigger?**: tap the bigger of two numbers, often the same digits swapped (38 / 83). A wrong tap shows both as tens-and-ones blocks.
 - **Tens and ones**: alternates between reading a tens-and-ones picture ("How many?") and building a number with +10 and +1 buttons ("Make 34!").
 - **Balloons in order**: pop 10 numbered balloons in counting order, usually across a ten (27 to 36).
+- **Pop it!**: rainbow "pop it" fidget toys in 7 shapes (bear, heart, star, cat, butterfly, circle, square; 25 to 39 bubbles). ◀ ▶ change the shape, which is remembered. Each press sinks a bubble with a pop and says the count. When all are in, it flips over and the bubbles stand up again (or tap 🔄 any time). Shapes are text grids at the top of `js/games/popit.js`, so adding one is a few lines.
+- **Balloon popper**: balloons keep coming with no limit, and every pop is counted out loud past 100. Every ten gets a cheer, every hundred a celebration. ↺ starts again from 0.
 
 **Colors**
 

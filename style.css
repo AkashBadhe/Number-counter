@@ -179,10 +179,13 @@ body.drawer-open #reel { overflow: hidden; }
   border: 0;
   border-radius: 50%;
   background: var(--panel);
+  /* Arrow/text icons follow the theme (white in dark mode); emoji keep their colours. */
+  color: var(--text);
   font-size: 1.7rem;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
+:root[data-theme="dark"] .speak-btn { box-shadow: 0 0 0 2px var(--line), 0 2px 6px rgba(0, 0, 0, .4); }
 
 /* Pictures to count */
 .items {
@@ -849,3 +852,76 @@ body[data-route="home"] #sound-hint { display: none; }
 .trace-done { fill: none; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s; }
 .trace.finished .trace-done { opacity: 1; }
 .trace.finished .trace-start, .trace.finished .trace-dots { opacity: 0; }
+
+/* Balloon popper: restart button in the bottom corner, above the balloons. */
+.sky-restart {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+}
+
+/* Pop it (rainbow bear fidget) */
+.popit-count { min-width: 2ch; font-size: clamp(2.4rem, min(14vmin, 8dvh), 5rem); font-weight: 900; line-height: 1; }
+.popit-wrap {
+  flex: 1 1 0;
+  min-height: 10rem;
+  width: 100%;
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.popit {
+  --cols: 5;
+  --rows: 6;
+  /* --w is one cell x 5, so bubble shadows stay the same size whatever the grid. */
+  --cell: min(100cqw / var(--cols), 100cqh / var(--rows), 6rem);
+  --w: calc(var(--cell) * 5);
+  width: calc(var(--cell) * var(--cols));
+  height: calc(var(--cell) * var(--rows));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25));
+  touch-action: none;
+}
+.tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--h), 85%, 52%);
+}
+.bubble {
+  width: 76%;
+  height: 76%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, hsl(var(--h), 90%, 78%) 0 18%, hsl(var(--h), 85%, 56%) 55%, hsl(var(--h), 80%, 42%) 100%);
+  box-shadow: 0 calc(var(--w) * .012) 0 hsl(var(--h), 75%, 36%), 0 calc(var(--w) * .02) calc(var(--w) * .02) rgba(0, 0, 0, .3);
+  cursor: pointer;
+  touch-action: none;
+  transition: transform .08s, box-shadow .08s, background .08s;
+}
+/* Pressed in: sunk below the tray, lit from below. */
+.bubble.down, .bubble.in {
+  transform: scale(.94);
+  background: radial-gradient(circle at 65% 70%, hsl(var(--h), 90%, 68%) 0 15%, hsl(var(--h), 80%, 46%) 60%, hsl(var(--h), 75%, 36%) 100%);
+  box-shadow: inset 0 calc(var(--w) * .014) calc(var(--w) * .02) rgba(0, 0, 0, .45), inset 0 calc(var(--w) * -.006) 0 rgba(255, 255, 255, .25);
+}
+.flip { animation: flip .7s ease-in-out; }
+.fadein { animation: fadein .35s ease-out; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flip { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg) scale(.9); } 100% { transform: rotateY(0); } }
+/* Short landscape screens: counter and flip button beside the toy, toy uses the full height. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .popit-game {
+    flex-direction: row;
+    align-items: stretch;
+    padding: calc(var(--safe-top) * .5 + .5rem) 6.5rem .75rem;
+  }
+  .popit-game > :first-child, .popit-game > :last-child { margin: 0; }
+  .popit-game .prompt-row { flex-direction: column; justify-content: center; flex-wrap: nowrap; }
+  .popit-game .popit-wrap { min-height: 0; height: 100%; }
+}
