@@ -494,7 +494,7 @@ body[data-route="home"] #sound-hint { display: none; }
 .section-title { margin: 0 0 .75rem; font-size: clamp(1.2rem, 5vmin, 1.7rem); font-weight: 800; opacity: .8; }
 
 /* Settings: "Numbers up to" select (Find the number) */
-#find-max {
+#find-max, #things-max {
   min-height: 3rem;
   padding: 0 .75rem;
   border: 2px solid var(--line);
@@ -942,3 +942,22 @@ body[data-route="home"] #sound-hint { display: none; }
   .popit-game .prompt-row { flex-direction: column; justify-content: center; flex-wrap: nowrap; }
   .popit-game .popit-wrap { min-height: 0; height: 100%; }
 }
+
+/* Count the things with 6 to 20 pictures: rows of 5, pictures sized to fit 4 rows. */
+.items.rows5 {
+  display: grid;
+  /* 5 equal columns that share the screen width, so the row can never overflow. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  width: 100%;
+  max-width: 34rem;
+  gap: clamp(.3rem, min(2.5vw, 1.4dvh), 1rem) clamp(.3rem, 2.5vw, 1.2rem);
+  /* Badges stick out past the top-right of each picture; keep them off the screen edge. */
+  padding: .4rem .9rem 0 .3rem;
+}
+.items.rows5 .item { font-size: clamp(2rem, min(12vw, 9dvh), 5.5rem); padding: .15rem; }
+.items.lots .item { font-size: clamp(1.8rem, min(11vw, 7.5dvh), 4.8rem); }
+.items.rows5 .badge { font-size: .4em; }
+/* With many pictures the result sits beside the Again button to save height. */
+.result.side { flex-direction: row; gap: 1.25rem; }
+.result.side .big-num { font-size: clamp(3rem, min(22vmin, 11dvh), 9rem); }

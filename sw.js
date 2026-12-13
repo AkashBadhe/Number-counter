@@ -2,8 +2,8 @@
 // Strategy: serve from cache right away, refresh the cache from the network in the
 // background (stale-while-revalidate). A new version shows up on the next launch.
 // Bump CACHE when the file list changes.
-var CACHE = 'number-counter-v7';
-var V = '?v=12'; // must match the ?v= numbers in index.html
+var CACHE = 'number-counter-v8';
+var V = '?v=13'; // must match the ?v= numbers in index.html
 var ASSETS = [
   './',
   './index.html',

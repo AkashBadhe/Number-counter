@@ -1,6 +1,14 @@
-/* Count the things: tap each picture to count it, then see and hear the total. */
+/* Count the things: tap each picture to count it, then see and hear the total.
+   Settings: "Numbers up to" 5 / 10 / 20 (saved). More than 5 pictures are laid out in
+   rows of 5 (like a ten-frame) so groups of five are easy to see. */
 (function () {
   'use strict';
+  var RANGES = [5, 10, 20];
+
+  function getMax() {
+    var v = parseInt(App.store.get('thingsMax'), 10);
+    return RANGES.indexOf(v) >= 0 ? v : 5;
+  }
 
   App.register({
     id: 'things',
@@ -10,10 +18,22 @@
       var el = App.el;
       var lastN = 0;
       var lastThing = null;
+      var select = document.getElementById('things-max');
+      select.value = String(getMax());
+      ctx.listen(select, 'change', function () {
+        App.store.set('thingsMax', select.value);
+        App.closeDrawer(false);
+        lastN = 0;
+        round();
+      });
 
       function round() {
+        var max = getMax();
+        // With a bigger range, mostly pick numbers above the previous range so the
+        // new, bigger numbers actually come up (e.g. 11-20 most of the time for 20).
+        var low = max === 20 && Math.random() < 0.7 ? 11 : max === 10 && Math.random() < 0.7 ? 6 : 1;
         var n;
-        do { n = App.rand(1, 5); } while (n === lastN);
+        do { n = App.rand(low, max); } while (n === lastN);
         lastN = n;
         var thing;
         do { thing = App.pick(App.things); } while (thing === lastThing);
@@ -23,8 +43,8 @@
         view.innerHTML = '';
         var game = el('div', 'game');
         var prompt = el('p', 'prompt', 'Tap each ' + thing.one + ' to count!');
-        var items = el('div', 'items');
-        var result = el('div', 'result');
+        var items = el('div', 'items' + (n > 5 ? ' rows5' : '') + (n > 10 ? ' lots' : ''));
+        var result = el('div', 'result' + (n > 10 ? ' side' : ''));
         result.hidden = true;
 
         for (var i = 0; i < n; i++) items.appendChild(makeItem());

@@ -13,7 +13,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Count">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body data-route="home">
   <button id="home-btn" class="corner-btn" type="button" aria-label="Home" hidden>
@@ -82,6 +82,14 @@
       <li class="setting-hint" data-game="count" hidden>
         0 resets to the start. Enter 1 to 100 to jump to that number.
       </li>
+      <li class="setting-row" data-game="things" hidden>
+        <label class="setting-label" for="things-max">Numbers up to</label>
+        <select id="things-max">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+        </select>
+      </li>
       <li class="setting-row" data-game="find" hidden>
         <label class="setting-label" for="find-max">Numbers up to</label>
         <select id="find-max">
@@ -95,29 +103,29 @@
     </ul>
   </aside>
 
-  <script src="js/app.js?v=12"></script>
-  <script src="js/games/count.js?v=12"></script>
-  <script src="js/games/things.js?v=12"></script>
-  <script src="js/games/find.js?v=12"></script>
-  <script src="js/games/howmany.js?v=12"></script>
-  <script src="js/games/balloons.js?v=12"></script>
-  <script src="js/games/rocket.js?v=12"></script>
-  <script src="js/games/tens.js?v=12"></script>
-  <script src="js/games/chart.js?v=12"></script>
-  <script src="js/games/next.js?v=12"></script>
-  <script src="js/games/bigger.js?v=12"></script>
-  <script src="js/games/blocks.js?v=12"></script>
-  <script src="js/games/order.js?v=12"></script>
-  <script src="js/games/popall.js?v=12"></script>
-  <script src="js/games/popit.js?v=12"></script>
-  <script src="js/paint-kit.js?v=12"></script>
-  <script src="js/games/tapcolor.js?v=12"></script>
-  <script src="js/games/bynumber.js?v=12"></script>
-  <script src="js/games/countcolor.js?v=12"></script>
-  <script src="js/games/findcolor.js?v=12"></script>
-  <script src="js/games/mixcolors.js?v=12"></script>
-  <script src="js/games/fingerpaint.js?v=12"></script>
-  <script src="js/games/scratch.js?v=12"></script>
-  <script src="js/games/trace.js?v=12"></script>
+  <script src="js/app.js?v=13"></script>
+  <script src="js/games/count.js?v=13"></script>
+  <script src="js/games/things.js?v=13"></script>
+  <script src="js/games/find.js?v=13"></script>
+  <script src="js/games/howmany.js?v=13"></script>
+  <script src="js/games/balloons.js?v=13"></script>
+  <script src="js/games/rocket.js?v=13"></script>
+  <script src="js/games/tens.js?v=13"></script>
+  <script src="js/games/chart.js?v=13"></script>
+  <script src="js/games/next.js?v=13"></script>
+  <script src="js/games/bigger.js?v=13"></script>
+  <script src="js/games/blocks.js?v=13"></script>
+  <script src="js/games/order.js?v=13"></script>
+  <script src="js/games/popall.js?v=13"></script>
+  <script src="js/games/popit.js?v=13"></script>
+  <script src="js/paint-kit.js?v=13"></script>
+  <script src="js/games/tapcolor.js?v=13"></script>
+  <script src="js/games/bynumber.js?v=13"></script>
+  <script src="js/games/countcolor.js?v=13"></script>
+  <script src="js/games/findcolor.js?v=13"></script>
+  <script src="js/games/mixcolors.js?v=13"></script>
+  <script src="js/games/fingerpaint.js?v=13"></script>
+  <script src="js/games/scratch.js?v=13"></script>
+  <script src="js/games/trace.js?v=13"></script>
 </body>
 </html>
