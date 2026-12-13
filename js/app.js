@@ -83,6 +83,25 @@
     whoosh: function () { tones([220, 277, 330, 415, 523, 659, 831], 0.06, 'sine', 0.15); }
   };
 
+  // ---- Vibration adapter (Vibration API) ----
+  // Works on Android phones in Chrome/Edge/Firefox. iPhones and most desktops have no
+  // web vibration, so the setting is hidden there. For a store app, swap the body of
+  // buzz() for a native haptics plugin (e.g. @capacitor/haptics) to get iPhone support.
+  var canVibrate = typeof navigator.vibrate === 'function';
+  var haptics = {
+    supported: canVibrate,
+    enabled: store.get('vibrate') !== 'off',
+    buzz: function (pattern) {
+      if (!canVibrate || !haptics.enabled) return;
+      try { navigator.vibrate(pattern); } catch (e) {}
+    },
+    // Named feels so games share the same vocabulary.
+    press: function () { haptics.buzz(8); },                       // finger pushes in
+    pop: function () { haptics.buzz([0, 4, 18]); },                // the bubble snaps
+    success: function () { haptics.buzz([30, 50, 30, 50, 60]); },  // all done
+    flip: function () { haptics.buzz([15, 40, 15]); }
+  };
+
   function unlock() {
     if (speech.unlocked) return;
     speech.unlocked = true;
@@ -219,6 +238,21 @@
     if (!speech.enabled) { speech.cancel(); $('sound-hint').hidden = true; }
     window.dispatchEvent(new CustomEvent('app:voice', { detail: speech.enabled }));
   });
+
+  // ---- Vibration ----
+  var vibrateRow = $('vibrate-row');
+  var vibrateSwitch = $('vibrate-switch');
+  if (!haptics.supported) {
+    vibrateRow.hidden = true;
+  } else {
+    vibrateSwitch.setAttribute('aria-checked', haptics.enabled ? 'true' : 'false');
+    vibrateSwitch.addEventListener('click', function () {
+      haptics.enabled = !haptics.enabled;
+      vibrateSwitch.setAttribute('aria-checked', haptics.enabled ? 'true' : 'false');
+      store.set('vibrate', haptics.enabled ? 'on' : 'off');
+      haptics.pop();
+    });
+  }
 
   // ---- Settings drawer ----
   var settingsBtn = $('settings-btn');
@@ -401,6 +435,7 @@
     store: store,
     speech: speech,
     sound: sound,
+    haptics: haptics,
     celebrate: celebrate,
     isDrawerOpen: isDrawerOpen,
     closeDrawer: closeDrawer,

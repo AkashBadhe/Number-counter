@@ -131,7 +131,13 @@
         b.setAttribute('aria-label', 'Bubble');
         // Sink on touch-down for an instant feel; count on the tap (click) so the
         // browser allows speech even on the very first press.
-        b.addEventListener('pointerdown', function () { if (!flipping) b.classList.add('down'); });
+        // Two-stage feel like the real toy: a light tick as the finger pushes in, then a
+        // sharper snap when the bubble pops through.
+        b.addEventListener('pointerdown', function () {
+          if (flipping || b.classList.contains('in')) return;
+          b.classList.add('down');
+          App.haptics.press();
+        });
         b.addEventListener('pointerleave', function () { b.classList.remove('down'); });
         b.addEventListener('click', function () { b.classList.remove('down'); press(b); });
         bubbles.push(b);
@@ -154,8 +160,9 @@
         counter.style.color = App.color(count);
         App.replay(counter, 'bounce');
         App.sound.pop();
-        if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+        App.haptics.pop();
         if (count === total) {
+          ctx.timeout(App.haptics.success, 120);
           App.sound.yay();
           App.speech.speak(count + '! You popped them all! Flip it over!');
           App.celebrate();
@@ -170,6 +177,7 @@
         flipping = true;
         App.replay(board, 'flip');
         App.sound.whoosh();
+        App.haptics.flip();
         // Halfway through the turn, all bubbles stand up again and the count restarts.
         ctx.timeout(reset, 350);
         ctx.timeout(function () { flipping = false; App.speech.speak("Let's pop again!"); }, 750);
