@@ -555,10 +555,15 @@ body[data-route="home"] #sound-hint { display: none; }
   justify-content: center;
   align-items: flex-start;
 }
+/* The chart is 10 columns wide, so on a phone the width limits each cell to about a
+   tenth of the screen. Rows are therefore allowed to be taller than wide (up to 1.6x)
+   to use the screen height, and the digits are sized to fill the cell: two digits
+   take about 1.1em, so the font is ~80% of the cell width (or 60% of its height). */
 .chart {
-  --s: min(100cqw, 100cqh, 36rem);
-  width: var(--s);
-  height: var(--s);
+  --cw: calc(min(100cqw, 40rem) / 10);
+  --ch: min(calc(100cqh / 10), calc(var(--cw) * 1.6));
+  width: calc(var(--cw) * 10);
+  height: calc(var(--ch) * 10);
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
@@ -568,13 +573,25 @@ body[data-route="home"] #sound-hint { display: none; }
   min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--panel);
   font-family: var(--kid-font);
-  font-size: calc(var(--s) / 10 * .4);
-  font-weight: 800;
+  font-size: min(calc(var(--cw) * .78), calc(var(--ch) * .6));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+}
+.cell[data-n="100"] { font-size: min(calc(var(--cw) * .55), calc(var(--ch) * .5)); }
+/* Light-mode cells get a subtle tint of their row colour so rows are easy to follow. */
+.cell:nth-child(20n+11), .cell:nth-child(20n+12), .cell:nth-child(20n+13), .cell:nth-child(20n+14), .cell:nth-child(20n+15),
+.cell:nth-child(20n+16), .cell:nth-child(20n+17), .cell:nth-child(20n+18), .cell:nth-child(20n+19), .cell:nth-child(20n+20) {
+  background: color-mix(in srgb, var(--panel) 88%, var(--text));
+}
+/* On very short screens (landscape phones) the game scrolls instead of shrinking the digits. */
+@media (max-height: 560px) {
+  .chart-wrap { flex: none; height: max(100%, 22rem); }
 }
 .cell.row-hint { background: rgba(255, 193, 7, .35); box-shadow: inset 0 0 0 2px var(--c1); }
 .cell.hint { animation: glow .7s ease-in-out infinite alternate; }
