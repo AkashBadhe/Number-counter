@@ -87,7 +87,9 @@
   // Works on Android phones in Chrome/Edge/Firefox. iPhones and most desktops have no
   // web vibration, so the setting is hidden there. For a store app, swap the body of
   // buzz() for a native haptics plugin (e.g. @capacitor/haptics) to get iPhone support.
-  var canVibrate = typeof navigator.vibrate === 'function';
+  // Desktop Chrome also has navigator.vibrate but no motor, so require a touch screen too.
+  var canVibrate = typeof navigator.vibrate === 'function' &&
+    (navigator.maxTouchPoints > 0 || 'ontouchstart' in window);
   var haptics = {
     supported: canVibrate,
     enabled: store.get('vibrate') !== 'off',
@@ -95,11 +97,14 @@
       if (!canVibrate || !haptics.enabled) return;
       try { navigator.vibrate(pattern); } catch (e) {}
     },
-    // Named feels so games share the same vocabulary.
-    press: function () { haptics.buzz(8); },                       // finger pushes in
-    pop: function () { haptics.buzz([0, 4, 18]); },                // the bubble snaps
-    success: function () { haptics.buzz([30, 50, 30, 50, 60]); },  // all done
-    flip: function () { haptics.buzz([15, 40, 15]); }
+    // Named feels so games share the same vocabulary. The web can't set vibration
+    // strength, only how long it lasts; many phone motors don't respond to anything
+    // under ~20 ms, so these are long enough to feel clearly. Patterns are
+    // [buzz, pause, buzz, ...] in milliseconds.
+    press: function () { haptics.buzz(30); },                         // finger pushes in
+    pop: function () { haptics.buzz(60); },                           // the bubble snaps
+    success: function () { haptics.buzz([150, 80, 150, 80, 300]); },  // all done
+    flip: function () { haptics.buzz([80, 60, 80]); }
   };
 
   function unlock() {
